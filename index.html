@@ -535,7 +535,7 @@ footer { font-family: var(--sans); font-size: 0.85rem; color: var(--ink-2); bord
       <div class="chart" id="peel"></div>
       <details class="tbl"><summary>Data table</summary><div class="tscroll" id="peel-table"></div></details>
     </div>
-    <figcaption><b>Figure 8.</b> Means for heights 1 to 20, computed for this page in 80-digit arithmetic from identity (11) of the paper. The repository holds exact rational means only up to height 14. The values shown here are numerical, and the last step also inherits the rounding of <i class="v">c</i>, <i class="v">β</i> and <i class="v">κ</i>. The convergence of the final remainder, and its value near −0.144, is a conjecture: the paper proves only that it stays bounded.</figcaption>
+    <figcaption><b>Figure 8.</b> Means for heights 1 to 20, computed for this page in 80-digit arithmetic from identity (11) of the paper. The repository holds exact rational means only up to height 14. The values shown here are numerical, and the last step also inherits the rounding of <i class="v">c</i>, <i class="v">β</i> and <i class="v">κ</i>. The paper proves only that the final remainder stays bounded; its convergence, to −0.14443…, is newer work with an unreviewed proof and a numerical value (section 8).</figcaption>
   </figure>
 
   <h2 id="prior-work"><span class="num">6</span>Is this a known statistic?</h2>
@@ -613,9 +613,9 @@ footer { font-family: var(--sans); font-size: 0.85rem; color: var(--ink-2); bord
   <p>These are the directions where I would most value an advisor's input.</p>
   <ol class="open">
     <li><b>A sharper Gaussian rate.</b> The exponent 1/9 comes from a smoothing step that takes the cube root of an <i class="v">L</i>² error. A Stein-type bound for nonlinear statistics may avoid that loss.</li>
-    <li><b>Heaps of any size.</b> The theorem covers perfect trees. Heaps in practice have arbitrary <i class="v">n</i>, with a partly filled bottom level.</li>
-    <li><b>The constant term of the mean.</b> The paper proves the <i class="v">O</i>(1) remainder is bounded. Figure 8 suggests, but does not prove, that it converges to about −0.144. A proof needs the next term in the expansion of <i class="v">c</i> − <i class="v">c<sub>K,K</sub></i>.</li>
-    <li><b>The second-order variance.</b> Appendix C reduces the conjecture Var <i class="v">I<sub>h</sub></i> = <i class="v">v n</i>³ − <i class="v">γ n</i>² + <i class="v">o</i>(<i class="v">n</i>²) to the convergence of two explicit sequences, which is unproved.</li>
+    <li><b>Heaps of any size.</b> The theorem covers perfect trees. Since the paper, I have worked out (proof not yet reviewed) that for a heap of any size the mean is <i class="v">F</i>(<i class="v">α</i>) <i class="v">n</i>² to leading order, where <i class="v">α</i> is the fill fraction of the last level and <i class="v">F</i>(<i class="v">α</i>) = <i class="v">c</i> + <i class="v">A α</i>(1 − <i class="v">α</i>)/(1 + <i class="v">α</i>)², <i class="v">A</i> ≈ 0.283. It rises from <i class="v">c</i> to about 2.3<i class="v">c</i> at <i class="v">α</i> = 1/3, because leaves then sit at two depths. Exact means for every <i class="v">n</i> ≤ 4096 and Monte Carlo agree. The variance looks periodic in <i class="v">α</i> too, and the Gaussian limit for general <i class="v">n</i> is still a conjecture.</li>
+    <li><b>The constant term of the mean.</b> The paper proves the <i class="v">O</i>(1) remainder is bounded. Since the paper, I have a proof (not yet reviewed) that it converges, with an explicit series for the limit; numerically the limit is −0.1444306965. The value is not certified, because the proof gives no explicit rate. The remainders at heights up to 60 are certified by interval arithmetic.</li>
+    <li><b>The second-order variance.</b> Appendix C reduces the conjecture Var <i class="v">I<sub>h</sub></i> = <i class="v">v n</i>³ − <i class="v">γ n</i>² + <i class="v">o</i>(<i class="v">n</i>²) to the convergence of two explicit sequences. Since the paper, I have computed Var <i class="v">I<sub>h</sub></i> exactly up to height 16 and with certified bounds up to height 64. The data give <i class="v">γ</i> ≈ 0.0222587 and show both sequences converging, but convergence is still unproved; I have reduced it to a rate for the variance contributed by pairs across the root.</li>
     <li><b>Other shapes.</b> <i class="v">d</i>-ary heaps and other tree families that admit the same clock construction.</li>
     <li><b>An application.</b> Whether <i class="v">I<sub>h</sub></i>, or a weighted version of it, controls the cost of turning a heap into a layer-ordered heap.</li>
   </ol>
@@ -1228,7 +1228,7 @@ function simSetRunning(on) {
     { key: "s0", ref: () => C, label: "limit c ≈ 0.02755", note: "E I divided by n² settles at c ≈ 0.02755. This is the leading term.", ytitle: "E I / n²" },
     { key: "s1", ref: () => -BETA, label: "limit −β ≈ −0.19473", note: "With c n² removed, what is left divided by n settles at −β ≈ −0.19473. This is the linear term.", ytitle: "(E I − c n²) / n" },
     { key: "s2", ref: r => KAPPA * Math.log2(r.n) + RES, label: "reference κ log₂ n − 0.144", note: "With both terms removed the remainder does not settle. It climbs by κ ≈ 0.203 for every extra level, which is the κ log₂ n term.", ytitle: "E I − c n² + β n" },
-    { key: "s3", ref: () => RES, label: "conjectured level −0.144", note: "After subtracting κ log₂ n the remainder looks flat. The paper proves only that it stays bounded; convergence, to about −0.144, is a conjecture.", ytitle: "E I − c n² + β n − κ log₂ n" }
+    { key: "s3", ref: () => RES, label: "limit −0.1444 (numerical)", note: "After subtracting κ log₂ n the remainder looks flat. The paper proves only that it stays bounded; its convergence to −0.14443… has a newer, unreviewed proof (section 8).", ytitle: "E I − c n² + β n − κ log₂ n" }
   ];
   let step = 0; const box = document.getElementById("peel");
   const redraw = onWidth(box, w => {
